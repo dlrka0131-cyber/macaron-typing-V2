@@ -40,21 +40,17 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
 .screen{width:1040px;display:flex;flex-direction:column;align-items:center}
 
 /* 첫 화면 */
-.title{font-family:POP;font-weight:normal;font-size:70px;margin-top:3.5vh;display:flex;align-items:flex-end;gap:22px;position:relative}
-.title .w{display:flex;gap:1px}
-/* 젤리 글자: 손가락 색, 위쪽 광택, 얇은 입체, 테두리 없음 */
-.title .w i{font-style:normal;display:inline-block;color:transparent;
- background:linear-gradient(180deg,#fff 0%,#fff 12%,var(--c) 42%,var(--c) 100%);-webkit-background-clip:text;background-clip:text;
- filter:drop-shadow(0 3px 0 var(--d)) drop-shadow(0 4px 0 color-mix(in srgb,var(--d) 70%,#000)) drop-shadow(0 10px 14px rgba(20,10,50,.35));
- animation:jump .7s cubic-bezier(.3,1.6,.5,1) backwards}
-.title .w i:nth-child(even){transform:translateY(-6px) rotate(3deg)}
-.title .w i:nth-child(odd){transform:rotate(-3deg)}
-.title .w.s i{font-size:.8em}
-.title .nt{width:44px;height:52px;align-self:flex-start;margin-bottom:auto;filter:drop-shadow(0 3px 0 #D8A93C);animation:jump .7s .55s cubic-bezier(.3,1.6,.5,1) backwards}
-.title .tw{position:absolute;width:16px;height:16px;background:#FFF3CE;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-@keyframes jump{from{opacity:0;transform:translateY(24px) scale(.6)}}
-@media (prefers-reduced-motion:reduce){.title .w i,.title .nt{animation:none}}
-.lead{font-size:19px;font-weight:600;color:var(--muted);margin-top:8px}
+#home{position:fixed;inset:0;overflow:hidden;background:#14103a}
+.scene{--ih:min(100vh,57.2vw);position:absolute;left:50%;bottom:0;height:var(--ih);width:calc(var(--ih)*2.3328);transform:translateX(-50%);background:url(img/rhythm_bg.webp) center/100% 100%}
+.scene::before,.scene::after{content:'';position:absolute;top:0;bottom:0;width:100%;background:inherit;transform:scaleX(-1)}
+.scene::before{right:100%}.scene::after{left:100%}
+.spot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:0;background:none;outline:none!important}
+.spot::before{content:'';position:absolute;inset:-14%;background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(255,214,150,.55) 55%,rgba(255,200,140,0));mix-blend-mode:soft-light;opacity:0;transition:opacity .2s;pointer-events:none}
+.spot:hover::before,.spot:focus-visible::before{opacity:1}
+.spot kbd{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);min-width:46px;height:44px;display:grid;place-items:center;border-radius:11px;font:900 22px Pretendard;color:#3A2763;background:linear-gradient(#fff,#EFE6FF);box-shadow:0 5px 0 #A78FD6,0 9px 14px rgba(15,8,45,.45);transition:transform .15s,background .15s}
+.spot:hover kbd,.spot:focus-visible kbd{background:#FFE08A;transform:translate(-50%,-5px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.home .back,body.home .sound{background:rgba(24,16,62,.62);color:var(--cream);border-color:rgba(255,255,255,.22)}
 .modes{display:flex;gap:22px;margin-top:5vh}
 .mode{width:310px;padding:22px 22px 24px;border-radius:32px;border:3px solid var(--line);background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s,background .2s}
 .mode:hover,.mode:focus-visible{transform:translateY(-6px);border-color:var(--c);background:rgba(255,255,255,.11);outline:none}
@@ -268,21 +264,13 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
  <button class="sound" id="sound"></button>
 </header>
 <main>
- <!-- 첫 화면 -->
- <section class="screen" id="home">
-  <h1 class="title" aria-label="리듬 타자 게임"><span class="tw" style="left:-26px;top:6px"></span><span class="tw" style="right:-22px;bottom:14px;width:11px;height:11px"></span><span class="w s"><i style="--c:var(--ix);--d:#D9759C;animation-delay:0s">리</i><i style="--c:var(--md);--d:#D9A83C;animation-delay:0.06s">듬</i></span><span class="w"><i style="--c:var(--rg);--d:#4FAE82;animation-delay:0.14s">타</i><i style="--c:var(--pk);--d:#5A93D6;animation-delay:0.2s">자</i><i style="--c:var(--ix);--d:#D9759C;animation-delay:0.26s">게</i><i style="--c:var(--md);--d:#D9A83C;animation-delay:0.32s">임</i></span><svg class="nt" viewBox="0 0 44 52" aria-hidden="true"><path d="M17 40V10l22-6v28" fill="none" stroke="#FFE08A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16l22-6" stroke="#FFE08A" stroke-width="5"/><ellipse cx="11" cy="41" rx="8" ry="6.5" fill="#FFE08A"/><ellipse cx="33" cy="33" rx="8" ry="6.5" fill="#FFE08A"/></svg></h1>
-  <p class="lead">떨어지는 글자를 손가락 자리로 받아요</p>
-  <div class="modes">
-   <button class="mode" data-go="place" style="--c:var(--rg)">
-    <div class="art" id="artPlace"></div>
-    <h2>자리연습</h2><p>손가락 자리를 익혀요.<br>연습과 노래가 있어요.<kbd>1</kbd></p>
-   </button>
-   <button class="mode" data-go="words" data-w1="1" style="--c:var(--md)">
-    <div class="art" id="artWord"></div>
-    <h2>낱말연습</h2><p>이어진 글자를 차례로 쳐서<br>낱말을 만들어요.<kbd>2</kbd></p>
-   </button>
+ <!-- 첫 화면: 그림(21:9) 한 장 위에 누르는 자리 두 개. 창이 좁으면 양옆 하늘만 잘린다 -->
+ <section id="home">
+  <h1 class="sr">리듬 타자 게임</h1>
+  <div class="scene">
+   <button class="spot" data-go="place" style="--x:13%;--y:32%;--w:35%;--h:68%" aria-label="자리연습"><kbd>1</kbd></button>
+   <button class="spot" data-go="words" data-w1="1" style="--x:53.5%;--y:32%;--w:32.5%;--h:68%" aria-label="낱말연습"><kbd>2</kbd></button>
   </div>
-  <p class="nosound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>스피커가 없어도 괜찮아요. 글자가 떨어지는 줄이 박자마다 반짝여요.</p>
  </section>
 
  <!-- 자리연습 고르기 -->
@@ -298,6 +286,7 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
     <h2>노래</h2><p>노래를 골라 박자에 맞춰 쳐요.<br>잘 치면 노래가 완성돼요.<kbd>2</kbd></p>
    </button>
   </div>
+  <p class="nosound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>스피커가 없어도 괜찮아요. 글자가 떨어지는 줄이 박자마다 반짝여요.</p>
  </section>
 
  <!-- 연습 준비 -->
@@ -408,14 +397,11 @@ $('sky').innerHTML=Array.from({length:18},()=>`<i style="left:${Math.random()*10
  +Array.from({length:40},()=>`<b style="left:${Math.random()*100}%;top:${Math.random()*80}%"></b>`).join('');
 const dot=(ch,c,extra='')=>`<div class="dot" style="--c:${c};${extra}"><span class="ch">${ch}</span><span class="ck l"></span><span class="ck r"></span></div>`;
 $('artPractice').innerHTML=dot('ㄹ','var(--ix)','--n:66px;left:50%;margin-left:-33px;top:42px');
-$('artPlace').innerHTML='<div class="row4"></div>'+[['ㅁ','var(--pk)',50,70],['ㄴ','var(--rg)',105,28],['ㅇ','var(--md)',160,84],['ㄹ','var(--ix)',215,48]].map(([c,col,x,y])=>dot(c,col,`--n:50px;left:${x-25}px;top:${y-25}px`)).join('');
-$('artWord').innerHTML=`<div class="wd">나비</div><svg class="ln" viewBox="0 0 266 150"><polyline points="56,38 128,72 200,106" fill="none" stroke="rgba(255,246,233,.5)" stroke-width="3"/></svg>`
- +[['ㄴ','var(--rg)',56,38],['ㅏ','var(--md)',128,72],['ㅂ','var(--pk)',200,106]].map(([c,col,x,y])=>dot(c,col,`--n:52px;left:${x-26}px;top:${y-26}px`)).join('');
 $('artSong').innerHTML=[['ㅁ','var(--pk)',48,10],['ㅇ','var(--md)',104,46],['ㅓ','var(--ix)',160,78],['ㅣ','var(--rg)',216,26]].map(([c,col,x,y])=>dot(c,col,`--n:62px;left:${x-31}px;top:${y}px`)).join('');
 
 // ---------- 화면 이동 ----------
 let screen='home';
-function show(id){screen=id;['home','place','practice','songs','words','play'].forEach(s=>$(s).hidden=s!==id);
+function show(id){screen=id;document.body.classList.toggle('home',id==='home');['home','place','practice','songs','words','play'].forEach(s=>$(s).hidden=s!==id);
  const b=$('back');
  if(id==='home'){b.href='games.html';$('backTxt').textContent='타자게임';}
  else{b.href='#';$('backTxt').textContent=id==='play'?'그만하기':id==='practice'||id==='songs'?'자리연습':'처음으로';}
